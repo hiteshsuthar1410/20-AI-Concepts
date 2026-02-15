@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Engineering | The 20 Concepts Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FBF8F3;
+            --warm-white: #FFFEF9;
+            --soft-black: #1A1A1A;
+            --sage: #8B9B87;
+            --terracotta: #D4866A;
+            --clay: #B8826D;
+            --mist: #E8E4DD;
+            --accent-blue: #5B8FA3;
+            --accent-gold: #C9A05B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--soft-black);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: var(--warm-white);
+            border-bottom: 2px solid var(--mist);
+            padding: 2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 254, 249, 0.95);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        h1 {
+            font-family: 'Fraunces', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--soft-black);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: var(--sage);
+            font-weight: 400;
+        }
+
+        .subtitle a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            border-bottom: 1px solid var(--accent-blue);
+            transition: opacity 0.2s;
+        }
+
+        .subtitle a:hover {
+            opacity: 0.7;
+        }
+
+        /* Navigation */
+        nav {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--mist);
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .nav-item {
+            padding: 0.75rem 1rem;
+            background: var(--cream);
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--soft-black);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: var(--mist);
+            border-color: var(--sage);
+            transform: translateY(-2px);
+        }
+
+        .nav-number {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            color: var(--terracotta);
+            margin-right: 0.5rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Section Styling */
+        section {
+            margin-bottom: 5rem;
+            scroll-margin-top: 100px;
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--terracotta);
+        }
+
+        .section-number {
+            font-family: 'Fraunces', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--terracotta);
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--soft-black);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--sage);
+            font-style: italic;
+            font-family: 'Fraunces', serif;
+            font-weight: 300;
+        }
+
+        /* Concept Cards */
+        .concept-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .concept-card {
+            background: var(--warm-white);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--sage);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+        }
+
+        .concept-card:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            border-left-color: var(--terracotta);
+        }
+
+        h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--soft-black);
+            margin-bottom: 1rem;
+        }
+
+        .concept-type {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--mist);
+            color: var(--clay);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .concept-description {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            color: var(--soft-black);
+        }
+
+        .concept-details {
+            padding-left: 1.5rem;
+            border-left: 2px solid var(--mist);
+        }
+
+        .detail-item {
+            margin-bottom: 1rem;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--clay);
+            margin-bottom: 0.25rem;
+        }
+
+        .detail-text {
+            color: var(--soft-black);
+        }
+
+        .example-box {
+            background: var(--cream);
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border-left: 3px solid var(--accent-gold);
+        }
+
+        .example-label {
+            font-weight: 600;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .code-inline {
+            background: var(--mist);
+            padding: 0.15rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            color: var(--accent-blue);
+        }
+
+        /* Info Boxes */
+        .info-box {
+            background: linear-gradient(135deg, rgba(91, 143, 163, 0.08) 0%, rgba(139, 155, 135, 0.08) 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border: 1px solid var(--mist);
+        }
+
+        .info-title {
+            font-weight: 600;
+            color: var(--accent-blue);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        /* Comparison Grid */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .comparison-card {
+            background: var(--warm-white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-top: 3px solid var(--terracotta);
+        }
+
+        .comparison-card.vs {
+            border-top-color: var(--accent-blue);
+        }
+
+        .comparison-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--soft-black);
+        }
+
+        /* Analogy Box */
+        .analogy-box {
+            background: var(--warm-white);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border: 2px dashed var(--sage);
+            position: relative;
+        }
+
+        .analogy-icon {
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: var(--cream);
+            padding: 0 10px;
+            font-size: 1.5rem;
+        }
+
+        .analogy-title {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            color: var(--sage);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        /* Key Points List */
+        .key-points {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .key-points li {
+            padding-left: 2rem;
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .key-points li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--terracotta);
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--soft-black);
+            color: var(--cream);
+            padding: 3rem 0;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .footer-content a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            border-bottom: 1px solid var(--accent-gold);
+        }
+
+        .footer-content a:hover {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .section-number {
+                font-size: 3rem;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 2rem 1rem;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Visual flourish */
+        .decorative-line {
+            height: 2px;
+            background: linear-gradient(90deg, var(--terracotta) 0%, var(--sage) 100%);
+            margin: 3rem 0;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>🧠 AI Engineering | The 20 Concepts Guide</h1>
+            <p class="subtitle">Based on <a href="https://www.youtube.com/watch?v=OYvlznJ4IZQ" target="_blank">"20 AI Concepts Explained in 40 Minutes"</a> by Gaurav Sen</p>
+            
+            <nav>
+                <div class="nav-grid">
+                    <a href="#foundation" class="nav-item">
+                        <span class="nav-number">01</span>Core Architecture
+                    </a>
+                    <a href="#processing" class="nav-item">
+                        <span class="nav-number">02</span>Processing Input
+                    </a>
+                    <a href="#learning" class="nav-item">
+                        <span class="nav-number">03</span>Learning & Reasoning
+                    </a>
+                    <a href="#context" class="nav-item">
+                        <span class="nav-number">04</span>Context Engineering
+                    </a>
+                    <a href="#optimization" class="nav-item">
+                        <span class="nav-number">05</span>Optimization & Efficiency
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Section 01: Core Architecture -->
+        <section id="foundation">
+            <div class="section-header">
+                <div class="section-number">01</div>
+                <h2>The Foundation: Core Architecture</h2>
+                <p class="section-subtitle">Understanding the "Engine" and the "Car"</p>
+            </div>
+
+            <div class="concept-grid">
+                <!-- LLM -->
+                <div class="concept-card">
+                    <span class="concept-type">Foundation</span>
+                    <h3>Large Language Model (LLM)</h3>
+                    <p class="concept-description">
+                        A neural network trained to predict the next token in an input sequence. This is the fundamental building block of modern AI systems.
+                    </p>
+                    
+                    <div class="analogy-box">
+                        <span class="analogy-icon">🚗</span>
+                        <div class="analogy-title">The Car Analogy</div>
+                        <p>The LLM is like the complete car that users interact with. While the internal engine (Transformer) might be upgraded or changed, the car itself remains the product people use.</p>
+                    </div>
+
+                    <div class="example-box">
+                        <div class="example-label">Example</div>
+                        <p>Input: <span class="code-inline">All that glitters</span></p>
+                        <p>Model predicts: <span class="code-inline">is not gold</span></p>
+                    </div>
+
+                    <div class="concept-details">
+                        <div class="detail-item">
+                            <div class="detail-label">How it works:</div>
+                            <p class="detail-text">LLMs are trained on massive amounts of text data, learning patterns, relationships, and language structures. During training, they learn to predict what comes next by processing billions of examples.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Key Insight:</div>
+                            <p class="detail-text">The "next token prediction" objective is deceptively simple, yet incredibly powerful. By optimizing this single task, models develop understanding of grammar, facts, reasoning, and even common sense.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transformer -->
+                <div class="concept-card">
+                    <span class="concept-type">Architecture</span>
+                    <h3>The Transformer</h3>
+                    <p class="concept-description">
+                        The specific algorithm or "engine" used within an LLM to predict tokens. Introduced in the landmark 2017 paper "Attention is All You Need."
+                    </p>
+
+                    <div class="analogy-box">
+                        <span class="analogy-icon">⚙️</span>
+                        <div class="analogy-title">The Engine Analogy</div>
+                        <p>If the LLM is the car, the Transformer is the engine under the hood. It's the mechanism that powers the predictions, but users don't directly interact with it.</p>
+                    </div>
+
+                    <div class="concept-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Architecture Flow:</div>
+                            <ul class="key-points">
+                                <li><strong>Input Tokens</strong> → Converted to vectors</li>
+                                <li><strong>Attention Block</strong> → Resolves context and relationships</li>
+                                <li><strong>Feedforward Neural Network</strong> → Processes information</li>
+                                <li><strong>Output Vectors</strong> → Predictions for next token</li>
+                            </ul>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Layering:</div>
+                            <p class="detail-text">Modern models stack hundreds of these transformer layers. Each layer refines understanding, allowing the model to grasp complex phenomena like sarcasm, implication, metaphor, and nuanced reasoning.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Why it matters:</div>
+                            <p class="detail-text">The Transformer architecture revolutionized AI by enabling parallel processing and better handling of long-range dependencies in text, making it far more efficient than previous approaches like RNNs or LSTMs.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Multimodal -->
+                <div class="concept-card">
+                    <span class="concept-type">Evolution</span>
+                    <h3>Multimodal Models</h3>
+                    <p class="concept-description">
+                        Models that can process and generate multiple types of data: text, images, video, and audio. They represent the next evolution beyond text-only models.
+                    </p>
+
+                    <div class="concept-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Key Insight:</div>
+                            <p class="detail-text">Training on multiple modalities (e.g., text + images) leads to deeper understanding than training on text alone. A model that has "seen" images of apples understands what an apple is more thoroughly than one that has only read about them.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Capabilities:</div>
+                            <ul class="key-points">
+                                <li>Image analysis and generation</li>
+                                <li>Video understanding and creation</li>
+                                <li>Audio processing and synthesis</li>
+                                <li>Cross-modal reasoning (e.g., describing images, generating images from text)</li>
+                            </ul>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Examples:</div>
+                            <p class="detail-text">GPT-4 Vision, Claude 3 with vision, DALL-E 3, Stable Diffusion, and emerging video models like Sora demonstrate multimodal capabilities.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="decorative-line"></div>
+
+        <!-- Section 02: Processing Input -->
+        <section id="processing">
+            <div class="section-header">
+                <div class="section-number">02</div>
+                <h2>Processing Input: From Text to Math</h2>
+                <p class="section-subtitle">How machines read and understand language</p>
+            </div>
+
+            <div class="concept-grid">
+                <!-- Tokenization -->
+                <div class="concept-card">
+                    <span class="concept-type">Preprocessing</span>
+                    <h3>Tokenization</h3>
+                    <p class="concept-description">
+                        Breaking raw text into discrete units (tokens) that the model can process. This is the first step in converting human language into a format machines can understand.
+                    </p>
+
+                    <div class="example-box">
+                        <div class="example-label">Example</div>
+                        <p><strong>Input:</strong> "She was dancing beautifully"</p>
+                        <p><strong>Tokens:</strong> ["She", " was", " danc", "ing", " beautiful", "ly"]</p>
+                    </div>
+
+                    <div class="concept-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Key Detail:</div>
+                            <p class="detail-text">Tokenization detects linguistic structure. Common suffixes like "-ing" (eating, dancing, running) become distinct tokens, allowing the model to understand that an action is actively being performed.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Why it matters:</div>
+                            <p class="detail-text">Good tokenization preserves meaning while being efficient. Byte Pair Encoding (BPE) and SentencePiece are popular algorithms that balance vocabulary size with expressiveness.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Token Count:</div>
+                            <p class="detail-text">Most models have vocabulary sizes between 30,000 and 100,000 tokens. Context windows (like "8K tokens" or "128K tokens") refer to how many tokens the model can process at once.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vectors -->
+                <div class="concept-card">
+                    <span class="concept-type">Representation</span>
+                    <h3>Vectors (Embeddings)</h3>
+                    <p class="concept-description">
+                        Coordinates in an n-dimensional space representing the semantic meaning of a token. They transform words into mathematical objects that computers can manipulate.
+                    </p>
+
+                    <div class="analogy-box">
+                        <span class="analogy-icon">📍</span>
+                        <div class="analogy-title">The Geography of Meaning</div>
+                        <p>Imagine a map where similar words are located close together. "King" and "Queen" are neighbors, while "King" and "Banana" are far apart. Vectors create this semantic geography.</p>
+                    </div>
+
+                    <div class="concept-details">
+                        <div class="detail-item">
+                            <div class="detail-label">How it works:</div>
+                            <p class="detail-text">Each token is converted into a vector (typically 768, 1024, or 4096 dimensions). Words with similar meanings cluster together in this high-dimensional space, while opposites are positioned far apart.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Mathematical Magic:</div>
+                            <p class="detail-text">Famous example: vector(King) - vector(Man) + vector(Woman) ≈ vector(Queen). These relationships emerge naturally from training data.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Beyond Words:</div>
+                            <p class="detail-text">Vectors capture nuanced relationships: analogies, hierarchies, sentiment, and even abstract concepts. They're the fundamental representation that makes language models work.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attention -->
+                <div class="concept-card">
+                    <span class="concept-type">Mechanism</span>
+                    <h3>Attention</h3>
+                    <p class="concept-description">
+                        A mechanism allowing the model to examine nearby words to resolve ambiguity and understand context. The breakthrough innovation of the Transformer architecture.
+                    </p>
+
+                    <div class="example-box">
+                        <div class="example-label">Example: Resolving Ambiguity</div>
+                        <p><strong>Sentence 1:</strong> "The <span class="code-inline">Apple</span> was tasty and fresh."</p>
+                        <p>Attention notices "tasty" → Apple = 🍎 (fruit)</p>
+                        <p><strong>Sentence 2:</strong> "The <span class="code-inline">Apple</span> revenue increased this quarter."</p>
+                        <p>Attention notices "revenue" → Apple = 🍏 (company)</p>
+                    </div>
+
+                    <div class="concept-details">
+                        <div class="detail-item">
+                            <div class="detail-label">How it works:</div>
+                            <p class="detail-text">For each word, attention computes "attention scores" with every other word in the sequence. High scores mean those words are relevant for understanding the current word.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Multi-Head Attention:</div>
+                            <p class="detail-text">Modern transformers use multiple attention mechanisms in parallel ("heads"), each learning different types of relationships: syntax, semantics, coreference, etc.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Self-Attention:</div>
+                            <p class="detail-text">The model attends to its own input, allowing it to build rich, context-aware representations without external guidance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="decorative-line"></div>
+
+        <!-- Section 03: Learning & Reasoning -->
+        <section id="learning">
+            <div class="section-header">
+                <div class="section-number">03</div>
+                <h2>Learning & Reasoning</h2>
+                <p class="section-subtitle">How models are trained to think</p>
+            </div>
+
+            <div class="concept-grid">
+                <!-- Self-Supervised Learning -->
+                <div class="concept-card">
+                    <span class="concept-type">Training Method</span>
+                    <h3>Self-Supervised Learning</h3>
+                    <p class="concept-description">
+                        The breakthrough that enabled massive scalability. Instead of humans manually labeling data, the model learns from the inherent structure of data itself.
+                    </p>
+
+                    <div class="concept-details">
+                        <div class="detail-item">
+                            <div class="detail-label">The Breakthrough:</div>
+                            <p class="detail-text">Hide part of a sentence and train the model to predict it. No human labels required—the data labels itself!</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Example Task:</div>
+                            <p class="detail-text">Given: "The cat sat on the ___" → Predict: "mat". The model learns language patterns, grammar, and meaning simply by filling in blanks across billions of examples.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Benefit:</div>
+                            <p class="detail-text">Allows training on virtually all text available on the internet—books, websites, code, scientific papers—without requiring expensive human annotation.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Scale Impact:</div>
+                            <p class="detail-text">This approach enabled models trained on trillions of tokens, leading to emergent capabilities that weren't explicitly programmed.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reinforcement Learning -->
+                <div class="concept-card">
+                    <span class="concept-type">Training Method</span>
+                    <h3>Reinforcement Learning (RL)</h3>
+                    <p class="concept-description">
+                        Optimizing behavior by rewarding desirable outcomes (+1) and penalizing undesirable ones (-1). How models learn to be helpful, harmless, and honest.
+                    </p>
+
+                    <div class="analogy-box">
+                        <span class="analogy-icon">⛰️</span>
+                        <div class="analogy-title">Hill Climbing</div>
+                        <p>Imagine the model navigating a landscape where higher ground means better responses. It climbs toward the peak by learning from feedback signals.</p>
+                    </div>
+
+                    <div class="concept-details">
+                        <div class="detail-item">
+                            <div class="detail-label">How it works:</div>
+                            <p class="detail-text">The model generates responses, receives feedback (reward or penalty), and adjusts its parameters to maximize cumulative reward over time.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">RLHF (Reinforcement Learning from Human Feedback):</div>
+                            <p class="detail-text">Humans rate model outputs as good or bad. These preferences train a reward model, which then guides the main model toward human-aligned behavior.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Important Limitation:</div>
+                            <p class="detail-text">Unlike humans, RL doesn't build a "mental model" of underlying physics or causality. For example, it learns that a coin flip yields 50/50 results from observations, but doesn't understand why.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Applications:</div>
+                            <p class="detail-text">Making models safer, more helpful, less biased, and better at following instructions. Critical for production deployment.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chain of Thought -->
+                <div class="concept-card">
+                    <span class="concept-type">Reasoning Technique</span>
+                    <h3>Chain of Thought (CoT)</h3>
+                    <p class="concept-description">
+                        Training models to break problems down step-by-step before answering. Dramatically improves reasoning on complex tasks.
+                    </p>
+
+                    <div class="example-box">
+                        <div class="example-label">Without CoT</div>
+                        <p><strong>Q:</strong> Roger has 5 balls. He buys 2 cans of 3 balls. How many balls does he have?</p>
+                        <p><strong>A:</strong> 10 balls. ❌ (Incorrect)</p>
+                    </div>
+
+                    <div class="example-box">
+                        <div class="example-label">With CoT</div>
+                        <p><strong>Q:</strong> Roger has 5 balls. He buys 2 cans of 3 balls. How many balls does he have?</p>
+                        <p><strong>Reasoning:</strong> Roger starts with 5 balls. 2 cans of 3 balls each = 2 × 3 = 6 balls. Total = 5 + 6 = 11 balls.</p>
+                        <p><strong>A:</strong> 11 balls. ✅ (Correct)</p>
+                    </div>
+
+                    <div class="concept-details">
+                        <div class="detail-item">
+                            <div class="detail-label">How it works:</div>
+                            <p class="detail-text">Instead of jumping directly to an answer, the model generates intermediate reasoning steps. This explicit thinking process helps avoid errors and makes reasoning transparent.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Training Approach:</div>
+                            <p class="detail-text">Models are trained on examples that include reasoning steps, not just final answers. They learn to show their work.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Impact:</div>
+                            <p class="detail-text">Massive improvements on math, logic, and multi-step reasoning tasks. The more complex the problem, the more CoT helps.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reasoning Models -->
+                <div class="concept-card">
+                    <span class="concept-type">Advanced</span>
+                    <h3>Reasoning Models (LRMs)</h3>
+                    <p class="concept-description">
+                        Advanced models that dynamically adjust the number of thinking steps based on problem difficulty. The next frontier in AI reasoning.
+                    </p>
+
+                    <div class="concept-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Key Innovation:</div>
+                            <p class="detail-text">Unlike standard models that use fixed computation, reasoning models allocate more "thinking time" to harder problems—similar to how humans think longer about difficult questions.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Examples:</div>
+                            <ul class="key-points">
+                                <li><strong>OpenAI o1:</strong> Uses reinforcement learning to train long chains of thought</li>
+                                <li><strong>DeepSeek-R1:</strong> Open-source reasoning model with competitive performance</li>
+                                <li><strong>Anthropic Claude 3 Extended Thinking:</strong> Can think for thousands of tokens before responding</li>
+                            </ul>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Use Cases:</div>
+                            <p class="detail-text">Complex math, scientific reasoning, code debugging, strategic planning, and any task requiring deep, multi-step analysis.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Trade-offs:</div>
+                            <p class="detail-text">More powerful but slower and more expensive. Best reserved for tasks that truly need sophisticated reasoning.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="decorative-line"></div>
+
+        <!-- Section 04: Context Engineering -->
+        <section id="context">
+            <div class="section-header">
+                <div class="section-number">04</div>
+                <h2>Context Engineering</h2>
+                <p class="section-subtitle">The art of managing memory and external data</p>
+            </div>
+
+            <div class="info-box">
+                <div class="info-title">What is Context Engineering?</div>
+                <p>An encapsulation of multiple techniques (Few-Shot, RAG, MCP) to manage the conversation state and environment. Unlike prompt engineering, which is stateless and single-turn, context engineering is evolutionary and considers the entire interaction lifecycle.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-card">
+                    <div class="comparison-title">Prompt Engineering</div>
+                    <ul class="key-points">
+                        <li>Single-turn optimization</li>
+                        <li>Stateless interaction</li>
+                        <li>Focus on phrasing and structure</li>
+                        <li>Limited to immediate context</li>
+                    </ul>
+                </div>
+                <div class="comparison-card vs">
+                    <div class="comparison-title">Context Engineering</div>
+                    <ul class="key-points">
+                        <li>Multi-turn strategy</li>
+                        <li>Stateful and evolutionary</li>
+                        <li>Focus on information architecture</li>
+                        <li>Manages extended memory and environment</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="concept-grid">
+                <!-- Few-Shot Prompting -->
+                <div class="concept-card">
+                    <span class="concept-type">Technique</span>
+                    <h3>Few-Shot Prompting</h3>
+                    <p class="concept-description">
+                        Augmenting a query with specific examples of the desired output format during inference (production use).
+                    </p>
+
+                    <div class="example-box">
+                        <div class="example-label">Example</div>
+                        <p><strong>Task:</strong> Extract entities from text</p>
+                        <p><strong>Example 1:</strong> "Apple announced new iPhones" → Company: Apple, Product: iPhone</p>
+                        <p><strong>Example 2:</strong> "Tesla builds electric cars" → Company: Tesla, Product: Electric cars</p>
+                        <p><strong>Your turn:</strong> "Microsoft launched Azure AI"</p>
+                        <p><strong>Expected output:</strong> Company: Microsoft, Product: Azure AI</p>
+                    </div>
+
+                    <div class="concept-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Why it works:</div>
+                            <p class="detail-text">Models are excellent pattern matchers. Showing examples demonstrates the desired format, style, and reasoning approach without explicit instructions.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Variations:</div>
+                            <ul class="key-points">
+                                <li><strong>Zero-shot:</strong> No examples, just instructions</li>
+                                <li><strong>One-shot:</strong> One example</li>
+                                <li><strong>Few-shot:</strong> 2-10 examples (optimal range)</li>
+                            </ul>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Best Practices:</div>
+                            <p class="detail-text">Include diverse examples covering edge cases. Examples are more powerful than lengthy instructions.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RAG -->
+                <div class="concept-card">
+                    <span class="concept-type">Technique</span>
+                    <h3>Retrieval Augmented Generation (RAG)</h3>
+                    <p class="concept-description">
+                        Fetching relevant documents from internal knowledge bases and adding them to the user's query context. Combines retrieval systems with language models.
+                    </p>
+
+                    <div class="analogy-box">
+                        <span class="analogy-icon">📚</span>
+                        <div class="analogy-title">The Research Assistant</div>
+                        <p>Imagine asking a research assistant a question. Before answering, they pull relevant documents from the filing cabinet. RAG does this automatically.</p>
+                    </div>
+
+                    <div class="concept-details">
+                        <div class="detail-item">
+                            <div class="detail-label">How it works:</div>
+                            <ul class="key-points">
+                                <li>User asks: "What's our return policy?"</li>
+                                <li>System retrieves: Company policy documents about returns</li>
+                                <li>Documents are added to the prompt context</li>
+                                <li>Model generates answer based on retrieved information</li>
+                            </ul>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Benefits:</div>
+                            <ul class="key-points">
+                                <li>Grounds responses in actual company data</li>
+                                <li>Reduces hallucinations</li>
+                                <li>Enables models to access up-to-date information</li>
+                                <li>Works with proprietary/private data</li>
+                            </ul>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Use Cases:</div>
+                            <p class="detail-text">Customer support, internal Q&A, documentation search, compliance checking, research assistance.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vector Database -->
+                <div class="concept-card">
+                    <span class="concept-type">Infrastructure</span>
+                    <h3>Vector Database</h3>
+                    <p class="concept-description">
+                        A specialized database that stores and retrieves documents based on semantic similarity (vectors) rather than keyword matching.
+                    </p>
+
+                    <div class="example-box">
+                        <div class="example-label">Semantic vs Keyword Search</div>
+                        <p><strong>User query:</strong> "I'm upset about service"</p>
+                        <p><strong>Keyword search:</strong> Looks for exact words "upset" or "service"</p>
+                        <p><strong>Vector search:</strong> Finds documents about complaints, dissatisfaction, poor ratings, customer issues (semantic matches)</p>
+                    </div>
+
+                    <div class="concept-details">
+                        <div class="detail-item">
+                            <div class="detail-label">How it works:</div>
+                            <p class="detail-text">Documents are converted to embeddings (vectors). Queries are also converted to vectors. The database finds documents whose vectors are "close" in the embedding space—meaning they're semantically similar.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Popular Solutions:</div>
+                            <p class="detail-text">Pinecone, Weaviate, Qdrant, Milvus, pgvector (PostgreSQL extension), ChromaDB, FAISS.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Key Operations:</div>
+                            <ul class="key-points">
+                                <li><strong>Indexing:</strong> Converting and storing document vectors</li>
+                                <li><strong>Similarity Search:</strong> Finding nearest neighbors (similar documents)</li>
+                                <li><strong>Filtering:</strong> Combining vector search with metadata filters</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MCP -->
+                <div class="concept-card">
+                    <span class="concept-type">Protocol</span>
+                    <h3>Model Context Protocol (MCP)</h3>
+                    <p class="concept-description">
+                        A standardized protocol allowing LLMs to connect to external servers and services. Think of it as APIs for AI agents.
+                    </p>
+
+                    <div class="concept-details">
+                        <div class="detail-item">
+                            <div class="detail-label">What it enables:</div>
+                            <p class="detail-text">Models can interact with external systems: databases, APIs, file systems, booking platforms, CRMs, and more. It's a bridge between AI and the real world.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Example Use Case:</div>
+                            <p class="detail-text">User: "Book me a flight to Paris next Tuesday"<br>
+                            Model → Connects to airline MCP server → Searches flights → Books ticket → Confirms with user</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Why it matters:</div>
+                            <p class="detail-text">Without standardization, every integration requires custom code. MCP provides a common interface, making AI systems more powerful and extensible.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Architecture:</div>
+                            <ul class="key-points">
+                                <li><strong>MCP Server:</strong> Exposes resources and actions</li>
+                                <li><strong>MCP Client:</strong> The LLM application consuming resources</li>
+                                <li><strong>Protocol:</strong> Standardized communication format</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agents -->
+                <div class="concept-card">
+                    <span class="concept-type">Advanced</span>
+                    <h3>Agents</h3>
+                    <p class="concept-description">
+                        Long-running processes that use context to execute actions, query systems, and achieve goals autonomously. The future of AI automation.
+                    </p>
+
+                    <div class="concept-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Key Characteristics:</div>
+                            <ul class="key-points">
+                                <li><strong>Autonomy:</strong> Make decisions without constant human input</li>
+                                <li><strong>Goal-directed:</strong> Work toward specified objectives</li>
+                                <li><strong>Tool use:</strong> Interact with external systems and APIs</li>
+                                <li><strong>Planning:</strong> Break down complex tasks into steps</li>
+                                <li><strong>Memory:</strong> Maintain context across interactions</li>
+                            </ul>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Example Workflow:</div>
+                            <p class="detail-text">Task: "Research our competitors and create a summary report"<br>
+                            Agent: Searches web → Visits competitor sites → Extracts key info → Synthesizes findings → Creates formatted report → Emails stakeholders</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Types of Agents:</div>
+                            <ul class="key-points">
+                                <li><strong>Reasoning agents:</strong> Focus on problem-solving</li>
+                                <li><strong>Task agents:</strong> Execute specific workflows</li>
+                                <li><strong>Research agents:</strong> Gather and synthesize information</li>
+                                <li><strong>Coding agents:</strong> Write and debug code</li>
+                            </ul>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Frameworks:</div>
+                            <p class="detail-text">LangChain, AutoGPT, BabyAGI, CrewAI, Semantic Kernel, Microsoft Autogen.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="decorative-line"></div>
+
+        <!-- Section 05: Optimization & Efficiency -->
+        <section id="optimization">
+            <div class="section-header">
+                <div class="section-number">05</div>
+                <h2>Optimization & Efficiency</h2>
+                <p class="section-subtitle">Making models specialized, faster, and cheaper</p>
+            </div>
+
+            <div class="concept-grid">
+                <!-- Fine-Tuning -->
+                <div class="concept-card">
+                    <span class="concept-type">Training</span>
+                    <h3>Fine-Tuning</h3>
+                    <p class="concept-description">
+                        Training a base model on a specific Q&A dataset to specialize its vocabulary and behavior for a particular domain.
+                    </p>
+
+                    <div class="concept-details">
+                        <div class="detail-item">
+                            <div class="detail-label">How it works:</div>
+                            <p class="detail-text">Start with a pre-trained base model. Continue training on domain-specific data (medical records, legal documents, financial reports). The model learns specialized vocabulary and reasoning patterns.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Goal:</div>
+                            <p class="detail-text">Penalize vague, generic answers. Force the model to use precise, domain-specific terminology and reasoning.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Example Domains:</div>
+                            <ul class="key-points">
+                                <li><strong>Medical:</strong> Understanding symptoms, diagnoses, treatments</li>
+                                <li><strong>Legal:</strong> Contract analysis, case law, regulatory compliance</li>
+                                <li><strong>Financial:</strong> Market analysis, risk assessment, reporting</li>
+                                <li><strong>Code:</strong> Programming languages, frameworks, debugging</li>
+                            </ul>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">When to use:</div>
+                            <p class="detail-text">When you have significant domain-specific data and need consistently high performance on specialized tasks. More intensive than prompt engineering but more powerful.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLM -->
+                <div class="concept-card">
+                    <span class="concept-type">Architecture</span>
+                    <h3>Small Language Models (SLM)</h3>
+                    <p class="concept-description">
+                        Models with fewer parameters (3M–300M) designed for specific, narrow tasks. Efficient alternatives to large general-purpose models.
+                    </p>
+
+                    <div class="concept-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Size Comparison:</div>
+                            <ul class="key-points">
+                                <li><strong>Large models:</strong> 7B–175B+ parameters</li>
+                                <li><strong>Small models:</strong> 3M–300M parameters</li>
+                                <li><strong>Tiny models:</strong> <3M parameters</li>
+                            </ul>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Benefits:</div>
+                            <ul class="key-points">
+                                <li><strong>Cost:</strong> 10-100x cheaper to run</li>
+                                <li><strong>Speed:</strong> Much faster inference</li>
+                                <li><strong>Privacy:</strong> Can run on-device or on-premise</li>
+                                <li><strong>Efficiency:</strong> Lower energy consumption</li>
+                            </ul>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Use Cases:</div>
+                            <p class="detail-text">Sentiment analysis, entity extraction, classification, simple Q&A, edge computing, mobile applications, real-time systems.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Examples:</div>
+                            <p class="detail-text">DistilBERT, TinyBERT, ALBERT, Phi-2, Gemma 2B, specialized models for specific tasks.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Distillation -->
+                <div class="concept-card">
+                    <span class="concept-type">Optimization</span>
+                    <h3>Distillation</h3>
+                    <p class="concept-description">
+                        Training a small "student" model to mimic the output of a large "teacher" model. Compressing intelligence into a more efficient form.
+                    </p>
+
+                    <div class="analogy-box">
+                        <span class="analogy-icon">🎓</span>
+                        <div class="analogy-title">The Teacher-Student Relationship</div>
+                        <p>A master teacher (large model) demonstrates how to solve problems. The student (small model) learns by studying the teacher's answers and reasoning, eventually achieving similar performance independently.</p>
+                    </div>
+
+                    <div class="concept-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Process:</div>
+                            <ul class="key-points">
+                                <li>Teacher model (large) generates predictions on training data</li>
+                                <li>Student model (small) is trained to match teacher's outputs</li>
+                                <li>Student learns to approximate teacher's behavior</li>
+                                <li>Result: Much smaller model with similar capabilities</li>
+                            </ul>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Key Insight:</div>
+                            <p class="detail-text">The teacher's "soft" outputs (probability distributions) contain more information than hard labels. The student learns the teacher's uncertainty and confidence patterns.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Achievements:</div>
+                            <p class="detail-text">DistilBERT achieves 97% of BERT's performance with 40% fewer parameters and 60% faster inference.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Applications:</div>
+                            <p class="detail-text">Deploying models on mobile devices, reducing API costs, meeting latency requirements, on-device AI.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quantization -->
+                <div class="concept-card">
+                    <span class="concept-type">Optimization</span>
+                    <h3>Quantization</h3>
+                    <p class="concept-description">
+                        Compressing model weights from high-precision formats (32-bit) to lower precision (8-bit or even 4-bit) after training. Dramatic memory and compute savings.
+                    </p>
+
+                    <div class="concept-details">
+                        <div class="detail-item">
+                            <div class="detail-label">How it works:</div>
+                            <p class="detail-text">Neural network weights are typically stored as 32-bit floating point numbers (FP32). Quantization converts them to smaller formats like 8-bit integers (INT8) with minimal accuracy loss.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Precision Levels:</div>
+                            <ul class="key-points">
+                                <li><strong>FP32:</strong> Standard training precision (4 bytes per weight)</li>
+                                <li><strong>FP16:</strong> Half precision (2 bytes, common for inference)</li>
+                                <li><strong>INT8:</strong> 8-bit integers (1 byte, ~75% size reduction)</li>
+                                <li><strong>INT4:</strong> 4-bit integers (0.5 bytes, ~87.5% size reduction)</li>
+                            </ul>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Impact:</div>
+                            <p class="detail-text">A 7B parameter model at FP32 requires 28GB memory. Quantized to INT8, it needs only 7GB—4x reduction! This enables running large models on consumer hardware.</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Techniques:</div>
+                            <ul class="key-points">
+                                <li><strong>Post-training quantization:</strong> Quantize after training</li>
+                                <li><strong>Quantization-aware training:</strong> Train with quantization in mind</li>
+                                <li><strong>Mixed precision:</strong> Different precisions for different layers</li>
+                            </ul>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Trade-offs:</div>
+                            <p class="detail-text">Lower precision means slight accuracy loss, but well-done quantization retains 95-99% of model performance while dramatically reducing costs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Additional Resources -->
+        <section>
+            <div class="section-header">
+                <h2>Additional Resources & Further Reading</h2>
+            </div>
+
+            <div class="info-box">
+                <div class="info-title">🎥 Original Video</div>
+                <p>This guide is based on <a href="https://www.youtube.com/watch?v=OYvlznJ4IZQ" target="_blank" style="color: var(--accent-blue); text-decoration: underline;">Gaurav Sen's "20 AI Concepts Explained in 40 Minutes"</a>. Highly recommended for visual learners and deeper explanations.</p>
+            </div>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <h3>📚 Foundational Papers</h3>
+                    <ul class="key-points">
+                        <li><strong>Attention Is All You Need</strong> (Vaswani et al., 2017) - Introduced the Transformer</li>
+                        <li><strong>BERT</strong> (Devlin et al., 2018) - Bidirectional training for NLP</li>
+                        <li><strong>GPT-3</strong> (Brown et al., 2020) - Demonstrated few-shot learning</li>
+                        <li><strong>InstructGPT</strong> (Ouyang et al., 2022) - RLHF for alignment</li>
+                    </ul>
+                </div>
+
+                <div class="concept-card">
+                    <h3>🛠️ Practical Tools & Frameworks</h3>
+                    <ul class="key-points">
+                        <li><strong>Hugging Face</strong> - Model hub and Transformers library</li>
+                        <li><strong>LangChain</strong> - Framework for LLM applications</li>
+                        <li><strong>LlamaIndex</strong> - Data framework for LLM applications</li>
+                        <li><strong>OpenAI API</strong> - Access to GPT models</li>
+                        <li><strong>Anthropic Claude</strong> - Constitutional AI approach</li>
+                    </ul>
+                </div>
+
+                <div class="concept-card">
+                    <h3>📖 Learning Resources</h3>
+                    <ul class="key-points">
+                        <li><strong>Fast.ai</strong> - Practical deep learning courses</li>
+                        <li><strong>DeepLearning.AI</strong> - Andrew Ng's courses on ML and LLMs</li>
+                        <li><strong>Stanford CS224N</strong> - Natural Language Processing with Deep Learning</li>
+                        <li><strong>Andrej Karpathy's Neural Networks</strong> - Zero to Hero series</li>
+                    </ul>
+                </div>
+
+                <div class="concept-card">
+                    <h3>🔬 Stay Updated</h3>
+                    <ul class="key-points">
+                        <li><strong>ArXiv.org</strong> - Latest research papers</li>
+                        <li><strong>Papers With Code</strong> - Papers with implementations</li>
+                        <li><strong>Hugging Face Blog</strong> - Industry updates and tutorials</li>
+                        <li><strong>AI newsletters</strong> - The Batch, TLDR AI, AI Breakfast</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>🧠 AI Engineering | The 20 Concepts Guide</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                Based on educational content by <a href="https://www.youtube.com/@gkcs" target="_blank">Gaurav Sen</a>
+            </p>
+            <p style="margin-top: 1.5rem; font-size: 0.85rem; opacity: 0.7;">
+                This guide is intended for educational purposes. Concepts and technologies evolve rapidly—always verify with current documentation.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll with offset for fixed header
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add subtle fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.concept-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
